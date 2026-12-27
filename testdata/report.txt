@@ -1,0 +1,43 @@
+testdata/renewal/early.example.com.conf
+  certbot 2.9.0, renew_before_expiry = 60 days, run by testdata/crontab:4, up to 31 days apart
+  now          90 days  RISKY   renewed up to 61 days after issue, with 29 days left if that fails
+  2027-02-10   64 days  RISKY   renewed up to 35 days after issue, with 29 days left if that fails
+  2028-02-16   45 days  RISKY   renewed up to 31 days after issue, with 14 days left if that fails
+
+testdata/renewal/example.com.conf
+  certbot 2.9.0, run by testdata/crontab:4, up to 31 days apart
+  now          90 days  BREAKS  renewed up to 91 days after issue, when it has already expired
+  2027-02-10   64 days  BREAKS  renewed up to 65 days after issue, when it has already expired
+  2028-02-16   45 days  BREAKS  renewed up to 46 days after issue, when it has already expired
+
+testdata/renewal/wildcard.example.com.conf
+  certbot 5.1.0, authenticator = manual, without a manual_auth_hook
+  now          90 days  RISKY   someone has to renew it by hand every 90 days
+  2027-02-10   64 days  RISKY   someone has to renew it by hand every 64 days
+  2028-02-16   45 days  RISKY   someone has to renew it by hand every 45 days
+
+testdata/acme-3.1.2/example.com_ecc/example.com.conf
+  acme.sh 3.1.2, --days 60, run by testdata/crontab:5, up to 7 days apart
+  now          90 days  OK      renewed at most 66 days after issue, 24 days before it expires
+  2027-02-10   64 days  BREAKS  renewed up to 66 days after issue, when it has already expired
+  2028-02-16   45 days  BREAKS  renewed up to 66 days after issue, when it has already expired
+
+testdata/acme-3.1.8/example.net/example.net.conf
+  acme.sh 3.1.8, --days 60, run by testdata/crontab:5, up to 7 days apart
+  now          90 days  OK      renewed at most 66 days after issue, 24 days before it expires
+  2027-02-10   64 days  OK      renewed at most 49.7 days after issue, 14.3 days before it expires
+  2028-02-16   45 days  OK      renewed at most 37 days after issue, 8 days before it expires
+
+testdata/crontab:6
+  lego, --days 45, up to 31 days apart
+  now          90 days  RISKY   renewed up to 76 days after issue, with 14 days left if that fails
+  2027-02-10   64 days  RISKY   renewed up to 50 days after issue, with 14 days left if that fails
+  2028-02-16   45 days  RISKY   renewed up to 31 days after issue, with 14 days left if that fails
+
+testdata/crontab:7
+  certbot, forced at every run, up to 62 days apart
+  now          90 days  RISKY   renewed up to 62 days after issue, with 28 days left if that fails
+  2027-02-10   64 days  RISKY   renewed up to 62 days after issue, with 2 days left if that fails
+  2028-02-16   45 days  BREAKS  renewed up to 62 days after issue, when it has already expired
+
+NOTE testdata/acme-3.1.2/old.example.org/old.example.org.conf: its CA is not Let's Encrypt: https://acme.zerossl.com/v2/DV90

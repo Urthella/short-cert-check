@@ -1,0 +1,7 @@
+SHELL=/bin/sh
+# m h dom mon dow command
+0 3 * * * /usr/local/bin/backup
+0 0 1 * * certbot renew --quiet
+12 4 * * 1 "/root/.acme.sh"/acme.sh --cron --home "/root/.acme.sh" > /dev/null
+0 0 */60 * * lego --email a@example.com --domains example.com --http renew --days 45
+0 5 1 */2 * /usr/bin/certbot renew --force-renewal
