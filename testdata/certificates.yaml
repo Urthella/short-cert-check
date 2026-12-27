@@ -1,0 +1,27 @@
+# {{ is not a template here }}
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: default
+spec:
+  secretName: default-tls
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: late
+spec:
+  renewBefore: 72h
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: shop
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+    cert-manager.io/renew-before: 1056h
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: no-certificate

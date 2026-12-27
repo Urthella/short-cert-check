@@ -46,7 +46,8 @@ Exit codes: 0 all is well, 1 something breaks or is risky now or later, 2 someth
 | certbot | `/etc/letsencrypt/renewal/*.conf` | `renew_before_expiry`, `autorenew`, the certbot version, the ACME profile, and `manual` without a hook |
 | acme.sh | `~/.acme.sh` | `Le_RenewalDays` and the ACME profile of each certificate, and the rules of the acme.sh in that folder |
 | lego | a crontab | `--days`, `--renew-days`, `--dynamic`, `--profile` |
-| all three | a crontab | the longest time between two runs, options that force a renewal, and options that name one certificate |
+| cert-manager | `.yaml` and `.yml` files | `renewBefore`, `renewBeforePercentage` and `renewal.policy` of Certificates, and the `renew-before` annotations on Ingresses and Gateways |
+| the first three | a crontab | the longest time between two runs, options that force a renewal, and options that name one certificate |
 
 - **BREAKS**: in the worst case the renewal comes when the certificate has expired. The worst case is a certificate
   that becomes due just after a run.
@@ -67,14 +68,16 @@ every month.
   renewed, use [ari-check](https://github.com/Urthella/ari-check).
 - Clients that ask the CA when to renew (ARI) are taken to renew after two thirds of the lifetime. That is what Let's
   Encrypt recommends, but the CA may answer something else.
+- For cert-manager, every issuer is taken to be Let's Encrypt. Render Helm charts first (`helm template`), and for what
+  is in the cluster now: `kubectl get certificates -A -o yaml > now.yaml`. `renewal.windows` is reported as not checked.
 - Lifetimes are of the default profile, except where a file or a cron line names another one.
 - lego 4 renews 30 days before the expiry, and lego 5 after two thirds. A cron line does not say which one it is, so
   `lego renew` counts as version 4, and `lego run` is not judged unless it has `--renew-days` or
   `--renew-force`.
 - For acme.sh, the script has to be in the folder above the certificate's, where its installer puts it.
 
-The renewal rules come from the source of certbot 5.10, acme.sh 3.0.7 to 3.1.8 and lego 4 and 5, read in December
-2026.
+The renewal rules come from the source of certbot 5.10, acme.sh 3.0.7 to 3.1.8, lego 4 and 5, and cert-manager, read in
+December 2026.
 
 ## License
 

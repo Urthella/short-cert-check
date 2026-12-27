@@ -21,6 +21,7 @@ certificates to 64 days (2027-02-10) and 45 days (2028-02-16). It only reads, an
 
   /etc/letsencrypt/renewal   certbot
   ~/.acme.sh                 acme.sh
+  manifests/                 cert-manager Certificates, and annotated Ingresses and Gateways
   /etc/cron.d, -             crontabs, for how often certbot, acme.sh or lego runs (crontab -l | short-cert-check -)
 `
 

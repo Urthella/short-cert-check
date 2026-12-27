@@ -48,6 +48,10 @@ func readFile(name, text string) Found {
 			break
 		}
 		f.acmeConf(name, text, string(script))
+	case strings.HasSuffix(name, ".yaml"), strings.HasSuffix(name, ".yml"):
+		if strings.Contains(text, "cert-manager.io/") || strings.Contains(text, tlsACME) { // other YAML may be a template, and is not our business
+			f.certManager(name, text)
+		}
 	default:
 		f.crontab(name, text)
 		folder := filepath.Base(filepath.Dir(name))
